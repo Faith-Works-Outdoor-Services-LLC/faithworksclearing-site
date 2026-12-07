@@ -1,0 +1,150 @@
+{
+  "siteUrl": "sc-domain:faithworksclearing.com",
+  "inspectedAt": "2026-07-08T14:14:14.493Z",
+  "results": [
+    {
+      "url": "https://faithworksclearing.com/",
+      "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:faithworksclearing.com&id=bMDH4mYMxZOa51qkr195yA&utm_medium=link&utm_source=api",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "indexingState": "INDEXING_ALLOWED",
+      "robotsTxtState": "ALLOWED",
+      "pageFetchState": "SUCCESSFUL",
+      "userCanonical": "https://faithworksclearing.com/",
+      "googleCanonical": "https://faithworksclearing.com/",
+      "lastCrawlTime": "2026-07-05T12:50:05Z"
+    },
+    {
+      "url": "https://faithworksclearing.com/about.html",
+      "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:faithworksclearing.com&id=jgLbEa2NZkB26rk9Pvmz7Q&utm_medium=link&utm_source=api",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "indexingState": "INDEXING_ALLOWED",
+      "robotsTxtState": "ALLOWED",
+      "pageFetchState": "SUCCESSFUL",
+      "userCanonical": "https://faithworksclearing.com/about.html",
+      "googleCanonical": "https://faithworksclearing.com/about.html",
+      "lastCrawlTime": "2026-07-01T18:35:47Z"
+    },
+    {
+      "url": "https://faithworksclearing.com/services.html",
+      "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:faithworksclearing.com&id=QzRV3DKcRu0C1sWOWff2fA&utm_medium=link&utm_source=api",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "indexingState": "INDEXING_ALLOWED",
+      "robotsTxtState": "ALLOWED",
+      "pageFetchState": "SUCCESSFUL",
+      "userCanonical": "https://faithworksclearing.com/services.html",
+      "googleCanonical": "https://faithworksclearing.com/services.html",
+      "lastCrawlTime": "2026-07-02T04:03:37Z"
+    },
+    {
+      "url": "https://faithworksclearing.com/contact.html",
+      "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:faithworksclearing.com&id=AZl05cNwb6J-ZGoF2E5TwQ&utm_medium=link&utm_source=api",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "indexingState": "INDEXING_ALLOWED",
+      "robotsTxtState": "ALLOWED",
+      "pageFetchState": "SUCCESSFUL",
+      "userCanonical": "https://faithworksclearing.com/contact.html",
+      "googleCanonical": "https://faithworksclearing.com/contact.html",
+      "lastCrawlTime": "2026-07-01T15:06:53Z"
+    },
+    {
+      "url": "https://faithworksclearing.com/brush-clearing.html",
+      "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:faithworksclearing.com&id=3dno4fxdipdbt03tud5yxA&utm_medium=link&utm_source=api",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "indexingState": "INDEXING_ALLOWED",
+      "robotsTxtState": "ALLOWED",
+      "pageFetchState": "SUCCESSFUL",
+      "userCanonical": "https://faithworksclearing.com/brush-clearing.html",
+      "googleCanonical": "https://faithworksclearing.com/brush-clearing.html",
+      "lastCrawlTime": "2026-06-21T15:23:20Z"
+    },
+    {
+      "url": "https://faithworksclearing.com/access-road-clearing.html",
+      "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:faithworksclearing.com&id=ssDTJ5LPpAPKNmRUp2dOVQ&utm_medium=link&utm_source=api",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "indexingState": "INDEXING_ALLOWED",
+      "robotsTxtState": "ALLOWED",
+      "pageFetchState": "SUCCESSFUL",
+      "userCanonical": "https://faithworksclearing.com/access-road-clearing.html",
+      "googleCanonical": "https://faithworksclearing.com/access-road-clearing.html",
+      "lastCrawlTime": "2026-07-02T05:42:48Z"
+    },
+    {
+      "url": "https://faithworksclearing.com/pond-bank-clearing.html",
+      "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:faithworksclearing.com&id=Pwidg6GaHaxRb5DLhce6sQ&utm_medium=link&utm_source=api",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "indexingState": "INDEXING_ALLOWED",
+      "robotsTxtState": "ALLOWED",
+      "pageFetchState": "SUCCESSFUL",
+      "userCanonical": "https://faithworksclearing.com/pond-bank-clearing.html",
+      "googleCanonical": "https://faithworksclearing.com/pond-bank-clearing.html",
+      "lastCrawlTime": "2026-06-21T21:59:02Z"
+    },
+    {
+      "url": "https://faithworksclearing.com/ditch-maintenance.html",
+      "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:faithworksclearing.com&id=awUUUYOF3OiqHtunw_XZow&utm_medium=link&utm_source=api",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "indexingState": "INDEXING_ALLOWED",
+      "robotsTxtState": "ALLOWED",
+      "pageFetchState": "SUCCESSFUL",
+      "userCanonical": "https://faithworksclearing.com/ditch-maintenance.html",
+      "googleCanonical": "https://faithworksclearing.com/ditch-maintenance.html",
+      "lastCrawlTime": "2026-06-21T22:09:22Z"
+    },
+    {
+      "url": "https://faithworksclearing.com/storm-debris-cleanup.html",
+      "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:faithworksclearing.com&id=KuF6ur_saMUJFTMpkdqXoA&utm_medium=link&utm_source=api",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "indexingState": "INDEXING_ALLOWED",
+      "robotsTxtState": "ALLOWED",
+      "pageFetchState": "SUCCESSFUL",
+      "userCanonical": "https://faithworksclearing.com/storm-debris-cleanup.html",
+      "googleCanonical": "https://faithworksclearing.com/storm-debris-cleanup.html",
+      "lastCrawlTime": "2026-06-21T19:26:55Z"
+    },
+    {
+      "url": "https://faithworksclearing.com/areas/auburndale-fl.html",
+      "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:faithworksclearing.com&id=lAXCPhfVJsdASOmU0GmMCw&utm_medium=link&utm_source=api",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "indexingState": "INDEXING_ALLOWED",
+      "robotsTxtState": "ALLOWED",
+      "pageFetchState": "SUCCESSFUL",
+      "userCanonical": "https://faithworksclearing.com/areas/auburndale-fl.html",
+      "googleCanonical": "https://faithworksclearing.com/areas/auburndale-fl.html",
+      "lastCrawlTime": "2026-06-21T22:10:24Z"
+    },
+    {
+      "url": "https://faithworksclearing.com/areas/mulberry-fl.html",
+      "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:faithworksclearing.com&id=i39XHofKa8ceDPWa5MLSqQ&utm_medium=link&utm_source=api",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "indexingState": "INDEXING_ALLOWED",
+      "robotsTxtState": "ALLOWED",
+      "pageFetchState": "SUCCESSFUL",
+      "userCanonical": "https://faithworksclearing.com/areas/mulberry-fl.html",
+      "googleCanonical": "https://faithworksclearing.com/areas/mulberry-fl.html",
+      "lastCrawlTime": "2026-06-21T20:38:06Z"
+    },
+    {
+      "url": "https://faithworksclearing.com/areas/eagle-lake-fl.html",
+      "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:faithworksclearing.com&id=S53MJSGrJORgoB-xe2ijTQ&utm_medium=link&utm_source=api",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "indexingState": "INDEXING_ALLOWED",
+      "robotsTxtState": "ALLOWED",
+      "pageFetchState": "SUCCESSFUL",
+      "userCanonical": "https://faithworksclearing.com/areas/eagle-lake-fl.html",
+      "googleCanonical": "https://faithworksclearing.com/areas/eagle-lake-fl.html",
+      "lastCrawlTime": "2026-06-21T19:36:23Z"
+    }
+  ]
+}

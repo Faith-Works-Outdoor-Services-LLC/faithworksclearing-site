@@ -1,0 +1,17 @@
+formspree-id.txt
+.env
+.DS_Store
+Thumbs.db
+*.log
+website/_gh_create_org.graphql
+# Gallery source photos — WebP outputs are committed for GitHub Pages
+Gallery/*.HEIC
+Gallery/*.heic
+Gallery/*.JPG
+Gallery/*.jpg
+Gallery/*.jpeg
+Gallery/*.JPEG
+# Branded social/GBP exports (Google Business Profile API needs public JPG URLs)
+!Gallery/*-social.jpg
+!Gallery/*-gbp.jpg
+website/__pycache__/

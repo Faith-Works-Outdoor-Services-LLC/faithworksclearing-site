@@ -1,0 +1,26 @@
+{
+  "forms": {
+    "estimateForm": {
+      "name": "Faith Works Estimate Request",
+      "fields": {
+        "name": { "type": "text", "required": true },
+        "phone": { "type": "text", "required": true },
+        "email": { "type": "email", "required": false },
+        "job_location": { "type": "text", "required": true },
+        "service": { "type": "text", "required": true },
+        "message": { "type": "text", "required": false },
+        "access_notes": { "type": "text", "required": false },
+        "can_text_photos": { "type": "text", "required": true },
+        "best_time": { "type": "text", "required": false },
+        "photos": { "type": "file", "required": false },
+        "page": { "type": "text", "required": false }
+      },
+      "actions": [
+        {
+          "type": "email",
+          "to": "tyler@faithworksclearing.com"
+        }
+      ]
+    }
+  }
+}

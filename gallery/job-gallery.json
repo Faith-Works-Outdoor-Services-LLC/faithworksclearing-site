@@ -1,0 +1,301 @@
+{
+  "version": 1,
+  "brand": "fw",
+  "projects": [
+    {
+      "id": "before-process-after-hedge-removal-sod-installation-cdccd15f",
+      "title": "Hedge Removal & Sod Installation",
+      "summary": "Land Clearing in Orlando, Orange County — before, process, and after proof from Faith Works Outdoor Services. See the project details and the written-style scope of work. Photo estimates. Owner-operated.",
+      "image": "gallery/before-process-after-hedge-removal-sod-installation-cdccd15f.webp",
+      "social_image": "gallery/before-process-after-hedge-removal-sod-installation-cdccd15f-social.jpg",
+      "gbp_image": "gallery/before-process-after-hedge-removal-sod-installation-cdccd15f-gbp.jpg",
+      "detail_url": "gallery/before-process-after-hedge-removal-sod-installation-cdccd15f.html",
+      "scope_url": "gallery/before-process-after-hedge-removal-sod-installation-cdccd15f-scope.html",
+      "service_slugs": [
+        "land-clearing",
+        "equipment-services"
+      ],
+      "city_name": "Orlando",
+      "city_slug": "orlando-fl",
+      "county_name": "Orange County",
+      "photo_before": 1,
+      "photo_process": 2,
+      "photo_after": 3,
+      "published_at": "2026-10-07T15:39:04.547380+00:00"
+    },
+    {
+      "id": "before-process-after-boat-ramp-cleanup-98cb6774",
+      "title": "Boat Ramp Cleanup",
+      "summary": "Property Cleanup in Orlando, Orange County — before, process, and after proof from Faith Works Outdoor Services. See the project details and the written-style scope of work. Photo estimates. Owner-operated.",
+      "image": "gallery/before-process-after-boat-ramp-cleanup-98cb6774.webp",
+      "social_image": "gallery/before-process-after-boat-ramp-cleanup-98cb6774-social.jpg",
+      "gbp_image": "gallery/before-process-after-boat-ramp-cleanup-98cb6774-gbp.jpg",
+      "detail_url": "gallery/before-process-after-boat-ramp-cleanup-98cb6774.html",
+      "scope_url": "gallery/before-process-after-boat-ramp-cleanup-98cb6774-scope.html",
+      "service_slugs": [
+        "property-cleanup",
+        "equipment-services"
+      ],
+      "city_name": "Orlando",
+      "city_slug": "orlando-fl",
+      "county_name": "Orange County",
+      "photo_before": 3,
+      "photo_process": 0,
+      "photo_after": 2,
+      "published_at": "2026-10-07T15:38:50.026178+00:00"
+    },
+    {
+      "id": "before-process-after-tree-debris-removal-8256a13b",
+      "title": "Tree Debris Removal",
+      "summary": "Debris Removal in Thonotosassa, Central Florida — before, process, and after proof from Faith Works Outdoor Services. See the project details and the written-style scope of work. Photo estimates. Owner-operated.",
+      "image": "gallery/before-process-after-tree-debris-removal-8256a13b.webp",
+      "social_image": "gallery/before-process-after-tree-debris-removal-8256a13b-social.jpg",
+      "gbp_image": "gallery/before-process-after-tree-debris-removal-8256a13b-gbp.jpg",
+      "detail_url": "gallery/before-process-after-tree-debris-removal-8256a13b.html",
+      "scope_url": "gallery/before-process-after-tree-debris-removal-8256a13b-scope.html",
+      "service_slugs": [
+        "debris-removal",
+        "equipment-services"
+      ],
+      "city_name": "Thonotosassa",
+      "city_slug": "",
+      "county_name": "Central Florida",
+      "photo_before": 3,
+      "photo_process": 1,
+      "photo_after": 2,
+      "published_at": "2026-10-07T15:38:38.891836+00:00"
+    },
+    {
+      "id": "before-process-after-excavator-stump-removal-count-not-stated-557698bf",
+      "title": "Excavator stump removal (count not stated)",
+      "summary": "Stump Removal in Auburndale, Polk County — before, process, and after proof from Faith Works Outdoor Services. See the project details and the written-style scope of work. Photo estimates. Owner-operated.",
+      "image": "gallery/before-process-after-excavator-stump-removal-count-not-stated-557698bf.webp",
+      "social_image": "gallery/before-process-after-excavator-stump-removal-count-not-stated-557698bf-social.jpg",
+      "gbp_image": "gallery/before-process-after-excavator-stump-removal-count-not-stated-557698bf-gbp.jpg",
+      "detail_url": "gallery/before-process-after-excavator-stump-removal-count-not-stated-557698bf.html",
+      "scope_url": "gallery/before-process-after-excavator-stump-removal-count-not-stated-557698bf-scope.html",
+      "service_slugs": [
+        "stump-removal",
+        "equipment-services"
+      ],
+      "city_name": "Auburndale",
+      "city_slug": "auburndale-fl",
+      "county_name": "Polk County",
+      "photo_before": 1,
+      "photo_process": 1,
+      "photo_after": 1,
+      "published_at": "2026-10-07T15:38:23.604694+00:00"
+    },
+    {
+      "id": "before-process-after-land-clearing-brush-cutting-13e6d87d",
+      "title": "Land Clearing & Brush Cutting",
+      "summary": "Brush Clearing & Brush Cutting in Thonotosassa, Central Florida — before, process, and after proof from Faith Works Outdoor Services. See the project details and the written-style scope of work. Photo estimates. Owner-op",
+      "image": "gallery/before-process-after-land-clearing-brush-cutting-13e6d87d.webp",
+      "social_image": "gallery/before-process-after-land-clearing-brush-cutting-13e6d87d-social.jpg",
+      "gbp_image": "gallery/before-process-after-land-clearing-brush-cutting-13e6d87d-gbp.jpg",
+      "detail_url": "gallery/before-process-after-land-clearing-brush-cutting-13e6d87d.html",
+      "scope_url": "gallery/before-process-after-land-clearing-brush-cutting-13e6d87d-scope.html",
+      "service_slugs": [
+        "brush-clearing",
+        "equipment-services"
+      ],
+      "city_name": "Thonotosassa",
+      "city_slug": "",
+      "county_name": "Central Florida",
+      "photo_before": 3,
+      "photo_process": 2,
+      "photo_after": 3,
+      "published_at": "2026-10-07T15:24:19.045258+00:00"
+    },
+    {
+      "id": "before-process-after-lot-clearing-underbrush-acreage-not-stated-7275c58d",
+      "title": "Lot clearing / underbrush (acreage not stated)",
+      "summary": "Acreage Cleanup in Clermont, Lake County — before, process, and after proof from Faith Works Outdoor Services. See the project details and the written-style scope of work. Photo estimates. Owner-operated.",
+      "image": "gallery/before-process-after-lot-clearing-underbrush-acreage-not-stated-7275c58d.webp",
+      "social_image": "gallery/before-process-after-lot-clearing-underbrush-acreage-not-stated-7275c58d-social.jpg",
+      "gbp_image": "gallery/before-process-after-lot-clearing-underbrush-acreage-not-stated-7275c58d-gbp.jpg",
+      "detail_url": "gallery/before-process-after-lot-clearing-underbrush-acreage-not-stated-7275c58d.html",
+      "scope_url": "gallery/before-process-after-lot-clearing-underbrush-acreage-not-stated-7275c58d-scope.html",
+      "service_slugs": [
+        "acreage-cleanup",
+        "brush-clearing",
+        "equipment-services"
+      ],
+      "city_name": "Clermont",
+      "city_slug": "clermont-fl",
+      "county_name": "Lake County",
+      "photo_before": 1,
+      "photo_process": 0,
+      "photo_after": 3,
+      "published_at": "2026-10-07T15:23:54.468279+00:00"
+    },
+    {
+      "id": "before-process-after-pond-bank-clearing-underbrush-e9165277",
+      "title": "Pond bank clearing (underbrush)",
+      "summary": "Brush Clearing & Brush Cutting in auburndale, Polk County — before, process, and after proof from Faith Works Outdoor Services. See the project details and the written-style scope of work. Photo estimates. Owner-operated",
+      "image": "gallery/before-process-after-pond-bank-clearing-underbrush-e9165277.webp",
+      "social_image": "gallery/before-process-after-pond-bank-clearing-underbrush-e9165277-social.jpg",
+      "gbp_image": "gallery/before-process-after-pond-bank-clearing-underbrush-e9165277-gbp.jpg",
+      "detail_url": "gallery/before-process-after-pond-bank-clearing-underbrush-e9165277.html",
+      "scope_url": "gallery/before-process-after-pond-bank-clearing-underbrush-e9165277-scope.html",
+      "service_slugs": [
+        "brush-clearing",
+        "equipment-services"
+      ],
+      "city_name": "auburndale",
+      "city_slug": "auburndale-fl",
+      "county_name": "Polk County",
+      "photo_before": 3,
+      "photo_process": 0,
+      "photo_after": 4,
+      "published_at": "2026-10-07T15:23:43.403420+00:00"
+    },
+    {
+      "id": "before-process-after-pond-bank-clearing-underbrush-fb05634d",
+      "title": "Retention Pond Cleanup",
+      "summary": "Property Cleanup in Auburndale, Polk County — before, process, and after proof from Faith Works Outdoor Services. See the project details and the written-style scope of work. Photo estimates. Owner-operated.",
+      "image": "gallery/before-process-after-pond-bank-clearing-underbrush-fb05634d.webp",
+      "social_image": "gallery/before-process-after-pond-bank-clearing-underbrush-fb05634d-social.jpg",
+      "gbp_image": "gallery/before-process-after-pond-bank-clearing-underbrush-fb05634d-gbp.jpg",
+      "detail_url": "gallery/before-process-after-pond-bank-clearing-underbrush-fb05634d.html",
+      "scope_url": "gallery/before-process-after-pond-bank-clearing-underbrush-fb05634d-scope.html",
+      "service_slugs": [
+        "property-cleanup",
+        "equipment-services"
+      ],
+      "city_name": "Auburndale",
+      "city_slug": "auburndale-fl",
+      "county_name": "Polk County",
+      "photo_before": 3,
+      "photo_process": 0,
+      "photo_after": 4,
+      "published_at": "2026-10-07T15:23:23.750180+00:00"
+    },
+    {
+      "id": "before-process-after-property-cleanup-193426d0",
+      "title": "Property Cleanup",
+      "summary": "Property Cleanup in Plant City, Hillsborough County — before, process, and after proof from Faith Works Outdoor Services. See the project details and the written-style scope of work. Photo estimates. Owner-operated.",
+      "image": "gallery/before-process-after-property-cleanup-193426d0.webp",
+      "social_image": "gallery/before-process-after-property-cleanup-193426d0-social.jpg",
+      "gbp_image": "gallery/before-process-after-property-cleanup-193426d0-gbp.jpg",
+      "detail_url": "gallery/before-process-after-property-cleanup-193426d0.html",
+      "scope_url": "gallery/before-process-after-property-cleanup-193426d0-scope.html",
+      "service_slugs": [
+        "property-cleanup",
+        "equipment-services"
+      ],
+      "city_name": "Plant City",
+      "city_slug": "plant-city-fl",
+      "county_name": "Hillsborough County",
+      "photo_before": 4,
+      "photo_process": 0,
+      "photo_after": 4,
+      "published_at": "2026-10-07T15:08:31.523634+00:00"
+    },
+    {
+      "id": "before-process-after-grading-09ebac37",
+      "title": "Grading",
+      "summary": "Land Clearing in seffner, Central Florida — before, process, and after proof from Faith Works Outdoor Services. See the project details and the written-style scope of work. Photo estimates. Owner-operated.",
+      "image": "gallery/before-process-after-grading-09ebac37.webp",
+      "social_image": "gallery/before-process-after-grading-09ebac37-social.jpg",
+      "gbp_image": "gallery/before-process-after-grading-09ebac37-gbp.jpg",
+      "detail_url": "gallery/before-process-after-grading-09ebac37.html",
+      "scope_url": "gallery/before-process-after-grading-09ebac37-scope.html",
+      "service_slugs": [
+        "land-clearing",
+        "equipment-services"
+      ],
+      "city_name": "seffner",
+      "city_slug": "",
+      "county_name": "Central Florida",
+      "photo_before": 2,
+      "photo_process": 2,
+      "photo_after": 2,
+      "published_at": "2026-10-07T14:53:45.653711+00:00"
+    },
+    {
+      "id": "before-process-after-excavator-stump-removal-count-not-stated-09ebac37",
+      "title": "Stump Removal",
+      "summary": "Stump Removal in seffner, Central Florida — before, process, and after proof from Faith Works Outdoor Services. See the project details and the written-style scope of work. Photo estimates. Owner-operated.",
+      "image": "gallery/before-process-after-excavator-stump-removal-count-not-stated-09ebac37.webp",
+      "social_image": "gallery/before-process-after-excavator-stump-removal-count-not-stated-09ebac37-social.jpg",
+      "gbp_image": "gallery/before-process-after-excavator-stump-removal-count-not-stated-09ebac37-gbp.jpg",
+      "detail_url": "gallery/before-process-after-excavator-stump-removal-count-not-stated-09ebac37.html",
+      "scope_url": "gallery/before-process-after-excavator-stump-removal-count-not-stated-09ebac37-scope.html",
+      "service_slugs": [
+        "stump-removal",
+        "equipment-services"
+      ],
+      "city_name": "seffner",
+      "city_slug": "",
+      "county_name": "Central Florida",
+      "photo_before": 2,
+      "photo_process": 3,
+      "photo_after": 2,
+      "published_at": "2026-10-07T14:53:31.600818+00:00"
+    },
+    {
+      "id": "before-process-after-clear-lake-front-and-remove-all-brush-and-bring-d7425afb",
+      "title": "Clear lake front and remove all brush and bring in a lot of dirt.",
+      "summary": "Pond Bank Clearing in Lake Panasoffkee, Sumter County — before, process, and after proof from Faith Works Outdoor Services. See the project details and the written-style scope of work. Photo estimates. Owner-operated.",
+      "image": "gallery/before-process-after-clear-lake-front-and-remove-all-brush-and-bring-d7425afb.webp",
+      "social_image": "gallery/before-process-after-clear-lake-front-and-remove-all-brush-and-bring-d7425afb-social.jpg",
+      "gbp_image": "gallery/before-process-after-clear-lake-front-and-remove-all-brush-and-bring-d7425afb-gbp.jpg",
+      "detail_url": "gallery/before-process-after-clear-lake-front-and-remove-all-brush-and-bring-d7425afb.html",
+      "scope_url": "gallery/before-process-after-clear-lake-front-and-remove-all-brush-and-bring-d7425afb-scope.html",
+      "service_slugs": [
+        "pond-bank-clearing",
+        "brush-clearing",
+        "equipment-services"
+      ],
+      "city_name": "Lake Panasoffkee",
+      "city_slug": "",
+      "county_name": "Sumter County",
+      "photo_before": 6,
+      "photo_process": 2,
+      "photo_after": 3,
+      "published_at": "2026-09-21T13:11:58.876823+00:00"
+    },
+    {
+      "id": "before-process-after-clear-fence-line-of-overgrown-brush-39122bea",
+      "title": "Clear fence line of overgrown brush",
+      "summary": "Fence Line Clearing in Auburndale, Polk County — before, process, and after proof from Faith Works Outdoor Services. See the project details and the written-style scope of work. Photo estimates. Owner-operated.",
+      "image": "gallery/before-process-after-clear-fence-line-of-overgrown-brush-39122bea.webp",
+      "social_image": "gallery/before-process-after-clear-fence-line-of-overgrown-brush-39122bea-social.jpg",
+      "gbp_image": "gallery/before-process-after-clear-fence-line-of-overgrown-brush-39122bea-gbp.jpg",
+      "detail_url": "gallery/before-process-after-clear-fence-line-of-overgrown-brush-39122bea.html",
+      "scope_url": "gallery/before-process-after-clear-fence-line-of-overgrown-brush-39122bea-scope.html",
+      "service_slugs": [
+        "fence-line-clearing",
+        "brush-clearing",
+        "equipment-services"
+      ],
+      "city_name": "Auburndale",
+      "city_slug": "auburndale-fl",
+      "county_name": "Polk County",
+      "photo_before": 5,
+      "photo_process": 0,
+      "photo_after": 9,
+      "published_at": "2026-09-21T13:11:49.141135+00:00"
+    },
+    {
+      "id": "before-process-after-land-clearing-job",
+      "title": "Land clearing project — before, process, and after",
+      "summary": "Land Clearing in Auburndale, Polk County — before, process, and after proof from Faith Works Outdoor Services. See the project details and the written-style scope of work. Photo estimates. Owner-operated.",
+      "image": "gallery/before-process-after-land-clearing-job.webp",
+      "social_image": "gallery/before-process-after-land-clearing-job-social.jpg",
+      "detail_url": "gallery/before-process-after-land-clearing-job.html",
+      "service_slugs": [
+        "land-clearing",
+        "lot-cleanup",
+        "acreage-cleanup",
+        "equipment-services"
+      ],
+      "published_at": "2026-08-01T16:00:00+00:00",
+      "scope_url": "gallery/before-process-after-land-clearing-job-scope.html",
+      "city_name": "Auburndale",
+      "city_slug": "auburndale-fl",
+      "county_name": "Polk County"
+    }
+  ]
+}

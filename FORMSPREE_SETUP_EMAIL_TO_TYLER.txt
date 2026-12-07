@@ -1,0 +1,19 @@
+TO: tyler@faithworksclearing.com
+SUBJECT: One quick step — activate website estimate forms (Formspree)
+
+Hi Tyler,
+
+Your faithworksclearing.com inbox is set up. We switched the site to Formspree (same system we use on our other client sites).
+
+Formspree will email tyler@faithworksclearing.com with a one-time confirmation link. That is normal — it proves you want estimate requests delivered to that address.
+
+What to do:
+
+1. Check tyler@faithworksclearing.com inbox AND spam/junk for an email from Formspree
+2. Open it and click Confirm / Activate
+3. Reply to Nicholas once you have clicked it (or if nothing arrives within 15 minutes)
+
+After that, every estimate request from https://faithworksclearing.com goes straight to your inbox — no extra steps on your end.
+
+Thanks,
+Nicholas
