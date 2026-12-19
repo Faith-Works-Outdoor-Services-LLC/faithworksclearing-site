@@ -1,6 +1,6 @@
-/* Faith Works static asset cache v20261006a */
+/* Faith Works static asset cache v20261219a */
 "use strict";
-const CACHE = "fw-static-20261006a";
+const CACHE = "fw-static-20261219a";
 
 self.addEventListener("install", (event) => {
   self.skipWaiting();

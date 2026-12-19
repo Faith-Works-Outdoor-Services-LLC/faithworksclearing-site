@@ -317,8 +317,8 @@ document.querySelectorAll(".contact-form").forEach(bindEstimateForm);
   bar.setAttribute("aria-label", "Call, text or request a free estimate");
   const phoneIcon = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>';
   bar.innerHTML =
-    '<a class="fw-callbar__call" href="tel:8632721596" aria-label="Call (863) 272-1596">' + phoneIcon + '<span>Call Now</span></a>' +
-    '<a class="fw-callbar__text" href="sms:8632721596" aria-label="Text photos to (863) 272-1596"><span>Text Photos</span></a>' +
+    '<a class="fw-callbar__call" href="tel:+18632721596" aria-label="Call (863) 272-1596">' + phoneIcon + '<span>Call Now</span></a>' +
+    '<a class="fw-callbar__text" href="sms:+18632721596" aria-label="Text photos to (863) 272-1596"><span>Text Photos</span></a>' +
     (onContact ? "" : '<a class="fw-callbar__est" href="/contact.html"><span>Free Estimate</span></a>');
   document.body.appendChild(bar);
   document.body.classList.add("fw-has-callbar");
@@ -1110,3 +1110,27 @@ document.querySelectorAll('a[href^="sms:"], a[href^="mailto:"]').forEach((link) 
     trackConversionEvent(kind, { event_category: "contact" });
   });
 });
+
+
+// ---- Privacy-first YouTube click-to-load facade (zero third-party iframe ARIA errors on initial load) ----
+(function initVideoFacades() {
+  document.querySelectorAll(".fw-video-facade[data-youtube-id]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const id = (btn.getAttribute("data-youtube-id") || "").replace(/[^A-Za-z0-9_-]/g, "");
+      if (!id) return;
+      const title = btn.getAttribute("data-youtube-title") || "Project video";
+      const iframe = document.createElement("iframe");
+      iframe.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0";
+      iframe.title = title;
+      iframe.width = "1280";
+      iframe.height = "720";
+      iframe.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      iframe.allowFullscreen = true;
+      iframe.referrerPolicy = "strict-origin-when-cross-origin";
+      const host = btn.parentElement;
+      if (!host) return;
+      host.replaceChildren(iframe);
+      iframe.focus();
+    }, { once: true });
+  });
+})();
