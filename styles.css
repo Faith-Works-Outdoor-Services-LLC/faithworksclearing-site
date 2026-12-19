@@ -135,3 +135,18 @@ main .sp-hero.sp-hero--photo::before{content:none}
 .fw-watch__grid article{padding:18px;border:1px solid #675528;border-radius:12px;background:#1a160d}
 .fw-watch__grid p{margin:8px 0;color:#cabd9b}
 
+
+@media (min-width:1201px) {
+  .site-nav .nav-dropdown-menu::before {top:-7px;height:7px}
+}
+
+/* Featured video stays below the gallery hero; home uses a lightweight link. */
+.fw-video-feature{background:#15120b}
+.fw-video-feature__inside{width:min(100% - 32px,1150px);display:grid;gap:24px}
+.fw-video-feature h2{color:#f2ce63;font-size:clamp(1.75rem,4vw,3.3rem);line-height:1.1;margin:.25em 0}
+.fw-video-feature p{margin:.6em 0;color:#d4c5a0}
+.fw-video-feature .btn{margin:4px 5px 4px 0}
+@media(min-width:840px){.fw-video-feature__inside{grid-template-columns:minmax(0,1fr) minmax(0,1.36fr);align-items:center}}
+
+/* Hero mobile payload optimization */
+@media(max-width:720px){main .sp-hero.sp-hero--photo{background-image:linear-gradient(0deg,rgba(12,12,9,.96) 0%,rgba(12,12,9,.30) 4%,transparent 14%),linear-gradient(0deg,rgba(12,12,9,.88),rgba(12,12,9,.54) 60%,rgba(12,12,9,.84)),var(--fw-lcp-small,var(--sp-hero-bg))}}

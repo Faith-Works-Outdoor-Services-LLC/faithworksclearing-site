@@ -376,14 +376,11 @@ document.querySelectorAll('a[href^="tel:"]').forEach((link) => {
     if (!btn || !menu) return;
 
     const rect = btn.getBoundingClientRect();
-    const header = document.querySelector('.site-header');
-    const headerBottom = header ? header.getBoundingClientRect().bottom : rect.bottom;
-    const gap = 8;
+    const gap = 6;
     const menuWidth = Math.max(menu.offsetWidth || 272, 272);
-    let left = rect.left + rect.width / 2 - menuWidth * 0.58;
-    left = Math.max(12, Math.min(left, window.innerWidth - menuWidth - 12));
-    // Sit just under the sticky header so the panel never overlaps nav text
-    const top = Math.min(Math.max(rect.bottom + gap, headerBottom + 4), window.innerHeight - 24);
+    const left = Math.max(12, Math.min(rect.left, window.innerWidth - menuWidth - 12));
+    // Anchor to the trigger, not to the bottom of the logo and sticky header.
+    const top = Math.min(rect.bottom + gap, window.innerHeight - 24);
 
     menu.style.setProperty("--fw-menu-top", Math.round(top) + "px");
     menu.style.setProperty("--fw-menu-left", Math.round(left) + "px");
