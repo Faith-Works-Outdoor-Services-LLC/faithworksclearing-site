@@ -1,0 +1,22 @@
+/* Faith Works homepage: estimate and real-job proof */
+.home-landing #home-estimate,.home-landing #gallery,.home-landing #main-content{scroll-margin-top:125px}
+.home-landing .hero-sub{max-width:51ch;line-height:1.65}
+.home-landing .hero-actions a:focus-visible,.home-landing #home-estimate:focus-visible,.home-landing .work-teaser a:focus-visible{outline:3px solid #ffe14a;outline-offset:4px}
+.home-landing .fw-review-field-hint{margin-top:5px;color:#dfcfaa;font-size:.78rem;line-height:1.45}
+.fw-review-skip{position:fixed;left:12px;top:12px;z-index:200;transform:translateY(-160%);padding:10px 14px;background:#ffe14a;color:#161509;font-weight:700;border-radius:6px}
+.fw-review-skip:focus{transform:none}
+@media(max-width:720px){.home-landing #home-estimate,.home-landing #gallery,.home-landing #main-content{scroll-margin-top:100px}.home-landing .hero-actions a{min-height:46px}}
+@media(prefers-reduced-motion:reduce){html:has(body.home-landing){scroll-behavior:auto}}
+
+@media(max-width:360px){
+ .home-landing #services .fw-service-card{min-width:0!important;max-width:100%}
+ .home-landing #services .fw-service-card__panel{min-width:0;overflow-wrap:anywhere}
+}
+@media(max-width:720px){
+ body.home-landing .hero-inner{width:calc(100% - 30px)}
+ body.home-landing .hero-social{flex-wrap:wrap}
+ body.home-landing .hero-social .social-icons{flex:1 0 auto;flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){
+ html.fw-js body.home-landing [data-fw-enter]{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}
+}
