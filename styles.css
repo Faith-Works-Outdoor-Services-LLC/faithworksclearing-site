@@ -214,7 +214,10 @@ main .sp-hero.sp-hero--photo::before{content:none}
 @media (max-width:900px){
   .sp-hero .eyebrow{padding:6px 14px;gap:2px 6px}
   .sp-hero .eyebrow a{margin:0;padding:0 2px;min-height:44px;min-width:44px;justify-content:center}
+  .fw-watch p a[href^="tel:"]{display:inline-flex;align-items:center;min-height:44px;padding:0 3px;vertical-align:middle}
 }
+.fw-watch .fw-hero-trust{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 8px;width:fit-content;max-width:100%;margin:0 0 18px;padding:8px 14px;border:1px solid rgba(201,162,39,.44);border-radius:10px;background:rgba(12,12,9,.82);color:#f5ebd2;font-size:.86rem;font-weight:500;line-height:1.35}
+.fw-watch .fw-hero-trust__stars{color:#f2ce63;letter-spacing:.08em;white-space:nowrap}
 
 /* Unified obsidian-gold luxury glass on subpage sidebar cards */
 .sp-sidebar .hero-card{
