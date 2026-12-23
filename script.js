@@ -332,12 +332,18 @@ document.querySelectorAll(".contact-form").forEach(bindEstimateForm);
 
 document.querySelectorAll('a[href^="tel:"]').forEach((link) => {
   link.addEventListener("click", () => {
+    const href = link.getAttribute("href") || "";
+    if (!href.startsWith("tel:")) return;
     trackConversionEvent("phone_click", {
       event_category: "contact",
-      event_label: link.getAttribute("href"),
+      event_label: href,
       link_text: link.textContent.trim().replace(/\s+/g, " "),
       cta_location: link.closest(".fw-callbar")
         ? "sticky_bar"
+        : link.closest(".fw-sp-hero-cta")
+        ? "subpage_hero"
+        : link.closest(".fw-scope-builder")
+        ? "scope_builder"
         : link.closest("header")
         ? "header"
         : link.closest("footer")
@@ -1103,13 +1109,407 @@ function initHeroPanels() {
   }, { passive: true });
 })();
 
-// 2026-10-31: count text and email taps too (GA4 + Clarity; no personal data)
-document.querySelectorAll('a[href^="sms:"], a[href^="mailto:"]').forEach((link) => {
-  link.addEventListener("click", () => {
-    const kind = link.getAttribute("href").startsWith("sms:") ? "sms_click" : "email_click";
-    trackConversionEvent(kind, { event_category: "contact" });
+// 2026-10-31 + 2026-12-22: delegated click tracking for sms:, mailto:, and dynamically injected tel: CTAs
+document.addEventListener("click", (e) => {
+  const link = e.target && e.target.closest ? e.target.closest('a[href^="sms:"], a[href^="mailto:"], a[href^="tel:"]') : null;
+  if (!link) return;
+  const href = link.getAttribute("href") || "";
+  if (href.startsWith("tel:")) {
+    // Only fire here for dynamically injected links that were not in the initial DOM pass
+    if (!link.dataset.fwDynamicTel) return;
+    trackConversionEvent("phone_click", {
+      event_category: "contact",
+      event_label: href,
+      link_text: link.textContent.trim().replace(/\s+/g, " "),
+      cta_location: link.dataset.fwCtaLocation || "body",
+      page_path: window.location.pathname,
+    });
+    return;
+  }
+  const kind = href.startsWith("sms:") ? "sms_click" : "email_click";
+  trackConversionEvent(kind, {
+    event_category: "contact",
+    cta_location: link.dataset.fwCtaLocation || (link.closest(".fw-callbar") ? "sticky_bar" : link.closest(".fw-sp-hero-cta") ? "subpage_hero" : link.closest(".fw-scope-builder") ? "scope_builder" : "body"),
+    page_path: window.location.pathname,
   });
 });
+
+// ---- Wave 1: Page-aware contextual SMS links ----
+function fwBuildSmsUrl(bodyText) {
+  return "sms:+18632721596?body=" + encodeURIComponent(bodyText);
+}
+
+function fwDetectPageContext() {
+  const path = (window.location.pathname || "/").toLowerCase();
+  const h1El = document.querySelector("h1");
+  const h1 = h1El ? h1El.textContent.trim().replace(/\s+/g, " ") : "";
+  if (/\/areas\/([a-z-]+)-fl\.html$/.test(path)) {
+    const slug = path.match(/\/areas\/([a-z-]+)-fl\.html$/)[1];
+    const city = slug.split("-").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+    return {
+      label: city + ", FL",
+      smsBody: "Hi Tyler, I need a free estimate for a property in " + city + ", FL. Sending 3 photos now:",
+    };
+  }
+  if (path.includes("code-enforcement")) {
+    return { label: "Code Enforcement Lot Clearing", smsBody: "Hi Tyler, I have a city/county code enforcement notice and need lot clearing fast. City & deadline:" };
+  }
+  if (path.includes("pasture") || path.includes("ranchette")) {
+    return { label: "Pasture & Ranchette Clearing", smsBody: "Hi Tyler, I need pasture / fence-line clearing or forestry mulching. City & acreage:" };
+  }
+  if (path.includes("pre-listing")) {
+    return { label: "Pre-Listing Land Clearing", smsBody: "Hi Tyler, I am prepping a lot/property to list for sale and need brush clearing. City & target photo date:" };
+  }
+  if (path.includes("hoa-retention") || path.includes("pond-bank") || path.includes("pond-")) {
+    return { label: "Pond Bank Clearing", smsBody: "Hi Tyler, I need mechanical pond bank or retention edge brush clearing (no chemical spraying). City & photos:" };
+  }
+  if (path.includes("site-prep")) {
+    return { label: "Site Prep for Fence / Barn / Shed", smsBody: "Hi Tyler, I need site clearing & rough leveling for a fence, barn, or shed pad. City & photos:" };
+  }
+  if (path.includes("palmetto")) {
+    return { label: "Palmetto & Invasive Brush Clearing", smsBody: "Hi Tyler, I have thick saw palmetto or invasive brush that needs mechanical clearing. City & approximate size:" };
+  }
+  if (path.includes("cost-central-florida")) {
+    return { label: "Land Clearing Cost Estimate", smsBody: "Hi Tyler, I checked your Central FL cost guide and want a free photo estimate. City & scope:" };
+  }
+  if (path.includes("forestry-mulching")) {
+    return { label: "Forestry Mulching", smsBody: "Hi Tyler, I need a free forestry mulching estimate. City, approximate size & photos:" };
+  }
+  if (path.includes("storm-debris")) {
+    return { label: "Storm Debris Cleanup", smsBody: "Hi Tyler, I need storm debris / fallen limb cleanup. City & photos:" };
+  }
+  if (path.includes("land-clearing")) {
+    return { label: "Land Clearing", smsBody: "Hi Tyler, I need a free land clearing estimate. City, lot size & photos:" };
+  }
+  if (h1 && path !== "/" && !path.endsWith("/index.html") && !path.endsWith("/contact.html")) {
+    return { label: h1.slice(0, 60), smsBody: "Hi Tyler, I am looking at " + h1.slice(0, 60) + " and would like a free photo estimate. City:" };
+  }
+  return {
+    label: "Outdoor Property Estimate",
+    smsBody: "Hi Tyler, I need a free estimate for outdoor clearing/cleanup in Central FL. City & photos:",
+  };
+}
+
+(function initContextualSmsLinks() {
+  const ctx = fwDetectPageContext();
+  const smsHref = fwBuildSmsUrl(ctx.smsBody);
+
+  document.querySelectorAll(".fw-callbar__text").forEach((a) => {
+    a.setAttribute("href", smsHref);
+    a.dataset.fwCtaLocation = "sticky_bar";
+  });
+
+  document.querySelectorAll(".card-note a[href^='tel:'], .form-note a[href^='tel:']").forEach((a) => {
+    const parentText = (a.parentElement && a.parentElement.textContent ? a.parentElement.textContent : "").toLowerCase();
+    if (parentText.includes("text photos")) {
+      a.setAttribute("href", smsHref);
+      a.setAttribute("aria-label", "Text photos to (863) 272-1596");
+      a.dataset.fwCtaLocation = "hero_card_sms";
+    }
+  });
+
+  document.querySelectorAll("[data-fw-sms-cta]").forEach((a) => {
+    if (!a.getAttribute("href") || a.getAttribute("href") === "sms:+18632721596") {
+      a.setAttribute("href", smsHref);
+    }
+  });
+})();
+
+// ---- Wave 1: Subpage Above-the-Fold 3-Button Dark-Gold Action Bar ----
+(function initSubpageHeroCta() {
+  const path = (window.location.pathname || "/").toLowerCase();
+  if (path === "/" || path.endsWith("/index.html") || /\/contact(\.html)?$/.test(path)) return;
+  const heroContainer = document.querySelector(".sp-hero .container");
+  if (!heroContainer || heroContainer.querySelector(".fw-sp-hero-cta")) return;
+
+  const ctx = fwDetectPageContext();
+  const smsHref = fwBuildSmsUrl(ctx.smsBody);
+  const contactHref = path.includes("/areas/") || path.includes("/gallery/") ? "../contact.html" : "contact.html";
+  const phoneSvg = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>';
+
+  const bar = document.createElement("div");
+  bar.className = "fw-sp-hero-cta";
+  bar.setAttribute("role", "group");
+  bar.setAttribute("aria-label", "Direct estimate actions");
+  bar.innerHTML =
+    '<a class="fw-sp-hero-cta__btn fw-sp-hero-cta__btn--call" href="tel:+18632721596" data-fw-dynamic-tel="1" data-fw-cta-location="subpage_hero" aria-label="Call Tyler at (863) 272-1596">' +
+      phoneSvg + '<span>Call (863) 272-1596</span></a>' +
+    '<a class="fw-sp-hero-cta__btn fw-sp-hero-cta__btn--sms" href="' + smsHref.replace(/"/g, "&quot;") + '" data-fw-cta-location="subpage_hero" aria-label="Text 3 photos to (863) 272-1596"><span>Text 3 Photos</span></a>' +
+    '<a class="fw-sp-hero-cta__btn fw-sp-hero-cta__btn--est" href="' + contactHref + '"><span>Free Estimate</span></a>';
+
+  const trust = heroContainer.querySelector(".fw-hero-trust");
+  if (trust) {
+    heroContainer.insertBefore(bar, trust);
+  } else {
+    heroContainer.appendChild(bar);
+  }
+})();
+
+// ---- Wave 1: Interactive Project Scope & Photo-Quote Builder ----
+(function initScopeBuilder() {
+  const roots = document.querySelectorAll("[data-fw-scope-builder]");
+  if (!roots.length) return;
+
+  const SERVICES = [
+    { id: "land-clearing", label: "Land Clearing", formVal: "Land Clearing", baseLow: 950, baseHigh: 2200, equip: "Kubota KX057-5 Excavator + Blue Diamond 42\" Brush Cutter / Grapple", photos: ["Wide shot from the road or gate showing full lot width", "Close-up of heaviest brush, palmetto, or saplings", "Access point showing gate width, slope, or power lines"] },
+    { id: "forestry-mulching", label: "Forestry Mulching", formVal: "Forestry Mulching", baseLow: 1100, baseHigh: 2400, equip: "Kubota KX057-5 + Blue Diamond 42\" Brush Cutter / Mulching Head", photos: ["Wide view of the wooded or brush-choked area", "Trunk thickness reference (saplings vs. mature trees to keep)", "Entry path or trailer turnaround clearance"] },
+    { id: "pond-bank", label: "Pond Bank Clearing", formVal: "Pond Bank Clearing", baseLow: 750, baseHigh: 1850, equip: "Kubota KX057-5 Reach Boom + Mechanical Brush Cutter (zero chemical spraying)", photos: ["Wide shoreline shot showing bank length and slope", "Close-up of overgrown reeds, brush, or woody bank growth", "Ground condition / firm access path along the top of bank"] },
+    { id: "fence-line", label: "Fence Line Clearing", formVal: "Fence Line Clearing", baseLow: 650, baseHigh: 1550, equip: "Kubota Brush Cutter + Compact Tractor & Grapple", photos: ["Sightline down the fence corridor you want opened", "Any existing wire, posts, or survey stakes to protect", "Gate or entry path to the fence run"] },
+    { id: "light-demo", label: "Light Demo / Driveway", formVal: "Light Demolition / Tear-Down", baseLow: 850, baseHigh: 2300, equip: "Kubota Excavator + Dump Trailer Haul-Off", photos: ["Full shot of shed, pad, or concrete driveway to remove", "Surrounding structures, utilities, or fences nearby", "Driveway / street clearance for dump trailer loading"] },
+    { id: "storm-debris", label: "Storm Debris Cleanup", formVal: "Storm Debris Cleanup", baseLow: 550, baseHigh: 1650, equip: "Kubota Compact Tractor + Grapple + Dump / Flatbed Trailer", photos: ["Wide photo of fallen limbs, brush piles, or blocked drive", "Close-up of heaviest logs or root balls", "Roadside staging or haul-out path"] },
+  ];
+
+  const SIZES = [
+    { id: "quarter", label: "Under 1/2 Acre", mult: 0.85 },
+    { id: "one", label: "1/2 - 1 Acre", mult: 1.0 },
+    { id: "two-five", label: "2 - 5 Acres", mult: 2.35 },
+    { id: "five-plus", label: "5+ Acres / Linear Run", mult: 4.1 },
+  ];
+
+  const CONDITIONS = [
+    { id: "light", label: "Light Brush / Tall Weeds", mult: 0.85, note: "Fast mechanical pass; low haul-off volume" },
+    { id: "palmetto", label: "Thick Palmetto & Saplings", mult: 1.15, note: "Heavy mechanical mulching or root grubbing" },
+    { id: "heavy", label: "Heavy Overgrowth / Debris", mult: 1.45, note: "Multi-pass clearing, stump/root work, or dump haul-off" },
+  ];
+
+  const CITIES = [
+    "Auburndale, FL", "Lakeland, FL", "Winter Haven, FL", "Bartow, FL", "Haines City, FL",
+    "Polk City, FL", "Davenport, FL", "Lake Wales, FL", "Clermont, FL", "Leesburg, FL",
+    "Tavares, FL", "Ocoee, FL", "Orlando, FL", "Plant City, FL", "Kissimmee, FL",
+    "Zephyrhills, FL", "Bushnell, FL", "Other Central FL City (within 70 mi)",
+  ];
+
+  function round50(n) {
+    return Math.max(450, Math.round(n / 50) * 50);
+  }
+
+  function formatUsd(n) {
+    return "$" + n.toLocaleString("en-US");
+  }
+
+  roots.forEach((root, idx) => {
+    const defaultSvc = root.getAttribute("data-default-service") || "land-clearing";
+    const defaultCity = root.getAttribute("data-default-city") || "Auburndale, FL";
+    const state = {
+      service: SERVICES.some((s) => s.id === defaultSvc) ? defaultSvc : "land-clearing",
+      size: "one",
+      condition: "palmetto",
+      city: CITIES.includes(defaultCity) ? defaultCity : "Auburndale, FL",
+    };
+
+    const citySelectId = "fw-sb-city-" + idx;
+    const isSubdir = /\/(areas|gallery)\//.test(window.location.pathname.toLowerCase());
+    const contactUrl = isSubdir ? "../contact.html" : "contact.html";
+
+    root.classList.add("fw-scope-builder");
+    root.innerHTML =
+      '<div class="fw-sb-grid">' +
+        '<div class="fw-sb-controls">' +
+          '<div>' +
+            '<div class="fw-sb-step-label"><span class="fw-sb-step-num">1</span> Select Service Type</div>' +
+            '<div class="fw-sb-chips" role="group" aria-label="Service type" data-sb-group="service">' +
+              SERVICES.map((s) => '<button type="button" class="fw-sb-chip" data-sb-val="' + s.id + '" aria-pressed="' + (s.id === state.service ? "true" : "false") + '">' + s.label + '</button>').join("") +
+            '</div>' +
+          '</div>' +
+          '<div>' +
+            '<div class="fw-sb-step-label"><span class="fw-sb-step-num">2</span> Approximate Area or Scope</div>' +
+            '<div class="fw-sb-chips" role="group" aria-label="Property size" data-sb-group="size">' +
+              SIZES.map((s) => '<button type="button" class="fw-sb-chip" data-sb-val="' + s.id + '" aria-pressed="' + (s.id === state.size ? "true" : "false") + '">' + s.label + '</button>').join("") +
+            '</div>' +
+          '</div>' +
+          '<div>' +
+            '<div class="fw-sb-step-label"><span class="fw-sb-step-num">3</span> Ground &amp; Vegetation Density</div>' +
+            '<div class="fw-sb-chips" role="group" aria-label="Ground density" data-sb-group="condition">' +
+              CONDITIONS.map((c) => '<button type="button" class="fw-sb-chip" data-sb-val="' + c.id + '" aria-pressed="' + (c.id === state.condition ? "true" : "false") + '">' + c.label + '</button>').join("") +
+            '</div>' +
+          '</div>' +
+          '<div class="fw-sb-city-row">' +
+            '<label class="fw-sb-step-label" for="' + citySelectId + '"><span class="fw-sb-step-num">4</span> Property City (70-Mile Radius of Auburndale)</label>' +
+            '<select id="' + citySelectId + '" class="fw-sb-city-select">' +
+              CITIES.map((c) => '<option value="' + c + '"' + (c === state.city ? " selected" : "") + '>' + c + '</option>').join("") +
+            '</select>' +
+          '</div>' +
+        '</div>' +
+        '<div class="fw-sb-output" aria-live="polite">' +
+          '<div>' +
+            '<p class="fw-sb-output__eyebrow">Central FL Planning Window (Non-Binding)</p>' +
+            '<p class="fw-sb-output__range" data-sb-range></p>' +
+            '<p class="fw-sb-output__disclaimer">Planning range only — final written quote confirmed by Tyler after reviewing your 3 photos, access width, and disposal preference.</p>' +
+          '</div>' +
+          '<div class="fw-sb-meta">' +
+            '<div class="fw-sb-meta-row"><strong>Matched Fleet:</strong> <span data-sb-equip></span></div>' +
+            '<div class="fw-sb-meta-row"><strong>Scope Note:</strong> <span data-sb-note></span></div>' +
+          '</div>' +
+          '<div>' +
+            '<div class="fw-sb-step-label" style="margin-bottom:8px">Snap These 3 Photos for Fastest Quote</div>' +
+            '<ul class="fw-sb-photos" data-sb-photos></ul>' +
+          '</div>' +
+          '<div class="fw-sb-actions">' +
+            '<a class="btn btn-primary btn-full fw-sb-sms-btn" data-sb-sms href="sms:+18632721596" data-fw-cta-location="scope_builder">Text This Scope + 3 Photos to Tyler</a>' +
+            '<div class="fw-sb-btn-row">' +
+              '<a class="btn btn-ghost" href="tel:+18632721596" data-fw-dynamic-tel="1" data-fw-cta-location="scope_builder" data-sb-call>Call (863) 272-1596</a>' +
+              '<button type="button" class="btn btn-ghost" data-sb-prefill>Pre-Fill Quote Form</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+
+    const rangeEl = root.querySelector("[data-sb-range]");
+    const equipEl = root.querySelector("[data-sb-equip]");
+    const noteEl = root.querySelector("[data-sb-note]");
+    const photosEl = root.querySelector("[data-sb-photos]");
+    const smsEl = root.querySelector("[data-sb-sms]");
+    const callEl = root.querySelector("[data-sb-call]");
+    const prefillBtn = root.querySelector("[data-sb-prefill]");
+    const citySelect = root.querySelector("#" + citySelectId);
+
+    function currentSummaryText() {
+      const svc = SERVICES.find((s) => s.id === state.service) || SERVICES[0];
+      const sz = SIZES.find((s) => s.id === state.size) || SIZES[1];
+      const cond = CONDITIONS.find((c) => c.id === state.condition) || CONDITIONS[1];
+      return {
+        svc, sz, cond,
+        text: "Hi Tyler, I need a free estimate for " + svc.label + " in " + state.city + " (" + sz.label + ", " + cond.label + "). Sending 3 photos next:",
+      };
+    }
+
+    function render() {
+      const info = currentSummaryText();
+      const low = round50(info.svc.baseLow * info.sz.mult * info.cond.mult);
+      const high = round50(info.svc.baseHigh * info.sz.mult * info.cond.mult);
+      rangeEl.textContent = formatUsd(low) + " – " + formatUsd(high) + (state.size === "five-plus" ? "+" : "");
+      equipEl.textContent = info.svc.equip;
+      noteEl.textContent = info.cond.note + " (" + state.city + ").";
+      photosEl.innerHTML = info.svc.photos.map((p) => "<li>" + p + "</li>").join("");
+      smsEl.setAttribute("href", fwBuildSmsUrl(info.text));
+    }
+
+    root.querySelectorAll(".fw-sb-chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const group = btn.parentElement.getAttribute("data-sb-group");
+        const val = btn.getAttribute("data-sb-val");
+        if (!group || !val) return;
+        state[group] = val;
+        btn.parentElement.querySelectorAll(".fw-sb-chip").forEach((b) => {
+          b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+        });
+        render();
+        trackConversionEvent("scope_builder_interact", {
+          event_category: "scope_builder",
+          sb_field: group,
+          sb_value: val,
+          sb_city: state.city,
+        });
+      });
+    });
+
+    citySelect.addEventListener("change", () => {
+      state.city = citySelect.value;
+      render();
+      trackConversionEvent("scope_builder_interact", {
+        event_category: "scope_builder",
+        sb_field: "city",
+        sb_value: state.city,
+      });
+    });
+
+    smsEl.addEventListener("click", () => {
+      trackConversionEvent("scope_builder_sms", {
+        event_category: "scope_builder",
+        sb_service: state.service,
+        sb_size: state.size,
+        sb_city: state.city,
+      });
+    });
+
+    callEl.addEventListener("click", () => {
+      trackConversionEvent("scope_builder_call", {
+        event_category: "scope_builder",
+        sb_service: state.service,
+        sb_city: state.city,
+      });
+    });
+
+    prefillBtn.addEventListener("click", () => {
+      const info = currentSummaryText();
+      trackConversionEvent("scope_builder_prefill", {
+        event_category: "scope_builder",
+        sb_service: state.service,
+        sb_city: state.city,
+      });
+      const localForm = document.querySelector("#hero-contact-form, #contact-form, form.contact-form");
+      if (localForm) {
+        const svcSelect = localForm.querySelector('select[name="service"]');
+        if (svcSelect) {
+          Array.from(svcSelect.options).forEach((opt) => {
+            if (opt.text.toLowerCase().includes(info.svc.formVal.toLowerCase().split(" ")[0])) {
+              svcSelect.value = opt.value || opt.text;
+            }
+          });
+        }
+        const msg = localForm.querySelector('textarea[name="message"]');
+        if (msg) {
+          msg.value = info.svc.label + " in " + state.city + " — approx. " + info.sz.label + ", " + info.cond.label + ".";
+        }
+        localForm.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "center" });
+        const nameInput = localForm.querySelector('input[name="name"]');
+        if (nameInput) nameInput.focus({ preventScroll: true });
+      } else {
+        try {
+          sessionStorage.setItem("fw_prefill_scope_v1", JSON.stringify({
+            service: info.svc.formVal,
+            message: info.svc.label + " in " + state.city + " — approx. " + info.sz.label + ", " + info.cond.label + ".",
+          }));
+        } catch (_) {}
+        window.location.href = contactUrl + "#contact-form";
+      }
+    });
+
+    render();
+  });
+
+  // Auto-apply stored scope builder prefill on /contact.html
+  try {
+    const saved = sessionStorage.getItem("fw_prefill_scope_v1");
+    if (saved) {
+      const form = document.querySelector("#contact-form");
+      if (form) {
+        const data = JSON.parse(saved);
+        const svcSelect = form.querySelector('select[name="service"]');
+        const msg = form.querySelector('textarea[name="message"]');
+        if (svcSelect && data.service) {
+          Array.from(svcSelect.options).forEach((opt) => {
+            if (opt.text.toLowerCase() === data.service.toLowerCase()) svcSelect.value = opt.value || opt.text;
+          });
+        }
+        if (msg && data.message && !msg.value) msg.value = data.message;
+        sessionStorage.removeItem("fw_prefill_scope_v1");
+      }
+    }
+  } catch (_) {}
+})();
+
+// ---- Wave 1: Post-attribution URL parameter hygiene (strips Google/social click bloat) ----
+(function initParamHygiene() {
+  if (!window.history || typeof window.history.replaceState !== "function") return;
+  const STRIP_KEYS = ["rwg_token", "gsas", "ahbb", "fbclid", "gclid"];
+  window.setTimeout(() => {
+    try {
+      const url = new URL(window.location.href);
+      let changed = false;
+      STRIP_KEYS.forEach((k) => {
+        if (url.searchParams.has(k)) {
+          url.searchParams.delete(k);
+          changed = true;
+        }
+      });
+      if (changed) {
+        const clean = url.pathname + (url.searchParams.toString() ? "?" + url.searchParams.toString() : "") + url.hash;
+        window.history.replaceState(null, "", clean);
+      }
+    } catch (_) {}
+  }, 1500);
+})();
 
 
 // ---- Privacy-first YouTube click-to-load facade (zero third-party iframe ARIA errors on initial load) ----
