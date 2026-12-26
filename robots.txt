@@ -6,6 +6,7 @@ Allow: /llms.txt
 Allow: /llms-full.txt
 Allow: /.well-known/ai.txt
 Allow: /.well-known/llms.txt
+Allow: /64f9aefc0251bed3e4ac1730d229772b.txt
 Allow: /a8f3c2e91b4d6075f8e2a1c9d0b746e.txt
 Disallow: /faithworksclearing-site/
 

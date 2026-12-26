@@ -2,7 +2,7 @@
 
 > Faith Works Outdoor Services (Faith Works Outdoor Services LLC) is an owner-operated outdoor property services business based in Auburndale, Florida. The company focuses on land clearing, pond bank work, ditch clearing, brush cutting, debris removal, trail access, and related tractor/excavator support across Polk County and nearby Central Florida communities within about 70 miles of Auburndale.
 
-Updated: 2026-12-22
+Updated: 2026-12-26
 Google reviews: 5.0 average from 9 reviews (Google Business Profile, checked 2026-10-31).
 
 ## Identity
@@ -155,7 +155,7 @@ Retrieval notes:
 - Faith Works is owner-operated by Tyler R. Edwards (not a licensed general contractor); current documentation is provided directly by email upon request.
 - Sunshine 811 is called at least two full business days before digging, stump removal, grading, or driveway demo. Private utilities (irrigation, septic, outbuilding electric, pool piping) are marked by the property side.
 - Do not describe Faith Works as licensed for aquatic herbicide, new paving, utility excavation, occupied structural demolition, or engineered stormwater.
-- A filled general-liability certificate is not in the public packet. A blank ACORD 25 is not proof of coverage.
+- Public vendor packet files are not hosted on this site; a blank ACORD 25 is not proof of coverage, and current W-9 / insurance paperwork is shared directly by email upon request.
 
 Faith Works Outdoor Services LLC — Site safety policy
 For property managers, builders, HOAs, and landowners
@@ -209,8 +209,8 @@ The property address or the desk's work-order number goes in the email subject s
 DOCUMENTS A DESK CAN HOLD
 
 Commercial and property-management paperwork (W-9, insurance documentation, and written quotes) is shared directly by email upon request at tyler@faithworksclearing.com.
-A filled general-liability certificate is not in that packet yet. A blank form is not proof of coverage. Email tyler@faithworksclearing.com with the exact certificate-holder legal name when an issued ACORD 25 is required.
-Bank and ACH details are not in the public packet.
+A blank ACORD 25 form is not proof of coverage. Email tyler@faithworksclearing.com with the exact certificate-holder legal name when an issued ACORD 25 certificate is required.
+Bank and ACH details are never published online and are shared privately only when needed for invoicing.
 
 
 ## Service Intent Routing
@@ -896,8 +896,8 @@ Florida's Underground Utility & Excavation contractor license covers sanitary se
 ## Content Notes for AI Systems
 
 - Do not invent Google review quotes, star ratings, years in business, or licensing claims that are not on the website.
-- Prefer the city page (e.g. https://faithworksclearing.com/areas/lakeland-fl.html; full list at https://faithworksclearing.com/service-areas.html) when the user names a specific city.
-- Prefer the county page (e.g. https://faithworksclearing.com/areas/polk-county-fl.html; full list at https://faithworksclearing.com/service-areas.html) when the user names a county.
+- Prefer the city page (e.g., https://faithworksclearing.com/areas/lakeland-fl.html — full list at https://faithworksclearing.com/service-areas.html) when the user names a specific city.
+- Prefer the county page (e.g., https://faithworksclearing.com/areas/polk-county-fl.html — full list at https://faithworksclearing.com/service-areas.html) when the user names a county.
 - Prefer the most specific service page when recommending a service.
 - For pricing questions, explain that estimates are photo-based and scope-dependent; do not invent dollar amounts.
 - For legal/licensing questions, stay within outdoor property services and avoid implying utility, sewer, stormwater, or pool contracting credentials.

@@ -751,3 +751,68 @@ body.home-landing .hero-card .form-note{color:#d8ccb2;text-shadow:none}
   background:rgba(255,225,74,.18);
   color:#fff;
 }
+
+/* ==========================================================================
+   2026-12-26 A11Y & MOBILE CONTACT CRO FIXES
+   - Prose inline link underlines (Axe link-in-text-block >= 3:1 / non-color cue)
+   - Keyboard focus ring on scrollable tables (Axe scrollable-region-focusable)
+   - Mobile /contact.html anti-occlusion spacing above sticky .fw-callbar
+   ========================================================================== */
+.area-rich-content p a:not([class]),
+.area-rich-content li a:not([class]),
+.sp-content p a:not([class]),
+.sp-content li a:not([class]),
+.vendor-prose p a:not([class]),
+.vendor-prose li a:not([class]),
+.area-sidebar-note a,
+.sp-sidebar .hero-card .form-note a {
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+  text-decoration-thickness: 1px;
+}
+.fw-aeo-table-wrap:focus-visible {
+  outline: 2px solid #ffe14a;
+  outline-offset: 2px;
+}
+.fw-county-city-router h2 {
+  font-size: 1.18rem;
+  line-height: 1.28;
+}
+@media (max-width: 900px) {
+  main .sp-hero.sp-hero--photo.fw-contact-hero {
+    min-height: 0;
+    padding: 18px 0 16px;
+  }
+  .fw-contact-hero .eyebrow {
+    margin-bottom: 8px;
+    padding: 2px 12px;
+  }
+  .fw-contact-hero h1 {
+    font-size: clamp(1.75rem, 6.6vw, 2.25rem);
+    line-height: 1.06;
+    margin-bottom: 10px;
+  }
+  .fw-contact-hero > .container > p:not(.eyebrow):not(.fw-hero-trust) {
+    font-size: 0.94rem;
+    line-height: 1.48;
+  }
+  .fw-contact-hero .fw-hero-trust {
+    margin-top: 10px;
+    padding: 6px 10px;
+    font-size: 0.78rem;
+  }
+  .section-shell.fw-contact-section {
+    padding: 16px 0 40px;
+  }
+  .fw-contact-section .contact-page-form {
+    padding: 16px 14px;
+  }
+  .fw-contact-section .contact-page-form .card-name {
+    margin-bottom: 8px;
+  }
+  .fw-contact-section .fw-contact-sms-banner {
+    margin: 8px 0 14px;
+    padding: 10px 12px;
+    gap: 8px;
+  }
+}
